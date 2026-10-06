@@ -231,12 +231,31 @@ class Date:
 
 @dataclass(kw_only=True)
 class RoleTerm:
-    string_plus_language_plus_authority: StringPlusLanguagePlusAuthority
+    text: str
+
+    # Language attributes
+    lang: str | None
+    xml_lang: str | None
+    script: str | None
+    transliteration: str | None
+
+    # Authority attributes
+    authority: str | None
+    authority_uri: AnyURI | None
+    value_uri: AnyURI | None
+
     type: CodeOrText | None
 
     @classmethod
     def from_xml_tree(cls, root: Element) -> Self:
-        raise NotImplementedError()
+        type = root.attrib.get("type")
+        if type is not None and type not in ("code", "text"):
+            raise InvalidXMLError()
+
+        return cls(
+            **parse_string_plus_language_plus_authority(root),
+            type=type,
+        )
 
 
 @dataclass(kw_only=True)
@@ -245,7 +264,8 @@ class Role:
 
     @classmethod
     def from_xml_tree(cls, root: Element) -> Self:
-        raise NotImplementedError()
+        role_terms = root.iterfind(ns.mods.roleTerm)
+        return cls(role_terms=[RoleTerm.from_xml_tree(el) for el in role_terms])
 
 
 #    _    _         _                  _
@@ -513,11 +533,23 @@ class NamePart:
     script: str | None
     transliteration: str | None
 
-    type: Literal["date", "family", "given", "termsOfAddress"]
+    type: Literal["date", "family", "given", "termsOfAddress"] | None
 
     @classmethod
     def from_xml_tree(cls, root: Element) -> Self:
-        raise NotImplementedError()
+        type = root.attrib.get("type")
+        if type is not None and type not in (
+            "date",
+            "family",
+            "given",
+            "termsOfAddress",
+        ):
+            raise InvalidXMLError()
+
+        return cls(
+            **parse_string_plus_language(root),
+            type=type,
+        )
 
 
 @dataclass(kw_only=True)
@@ -532,7 +564,7 @@ class DisplayForm:
 
     @classmethod
     def from_xml_tree(cls, root: Element) -> Self:
-        raise NotImplementedError()
+        return cls(**parse_string_plus_language(root))
 
 
 @dataclass(kw_only=True)
@@ -547,7 +579,7 @@ class Affiliation:
 
     @classmethod
     def from_xml_tree(cls, root: Element) -> Self:
-        raise NotImplementedError()
+        return cls(**parse_string_plus_language(root))
 
 
 @dataclass(kw_only=True)
@@ -562,7 +594,7 @@ class Description:
 
     @classmethod
     def from_xml_tree(cls, root: Element) -> Self:
-        raise NotImplementedError()
+        return cls(**parse_string_plus_language(root))
 
 
 # There are two ways to specify the name element
@@ -573,18 +605,33 @@ class Description:
 @dataclass(kw_only=True)
 class NameNoEtal:
     options: list[
-        NamePart
-        # | DisplayForm
-        # | Affiliation
-        | Role
-        # | Description
+        NamePart | DisplayForm | Affiliation | Role | Description
         # | NameIdentifier
         # | AlternativeName
     ]
 
     @classmethod
     def from_xml_tree(cls, root: Element) -> Self:
-        raise NotImplementedError()
+        return cls(options=[cls._parse_option(el) for el in root])
+
+    @classmethod
+    def _parse_option(
+        cls, element: Element
+    ) -> NamePart | DisplayForm | Affiliation | Role | Description:
+        match element.tag:
+            case ns.mods.namePart:
+                return NamePart.from_xml_tree(element)
+            case ns.mods.displayForm:
+                return DisplayForm.from_xml_tree(element)
+            case ns.mods.affiliation:
+                return Affiliation.from_xml_tree(element)
+            case ns.mods.role:
+                return Role.from_xml_tree(element)
+            case ns.mods.description:
+                return Description.from_xml_tree(element)
+            case _:
+                # TODO: nameIdentifier and alternativeName
+                raise NotImplementedError()
 
 
 @dataclass(kw_only=True)
@@ -601,11 +648,11 @@ class NameEtal:
 @dataclass(kw_only=True)
 class Name:
     content: NameNoEtal | NameEtal
-    type: Literal["personal", "corporate", "conference", "family"]
-    # display_label: str | None
-    # alt_rep_group: str | None
-    # name_title_group: str | None
-    # usage: Literal["primary"]
+    type: Literal["personal", "corporate", "conference", "family"] | None
+    display_label: str | None
+    alt_rep_group: str | None
+    name_title_group: str | None
+    usage: Literal["primary"] | None
 
     # Language attributes
     lang: str | None
@@ -629,8 +676,35 @@ class Name:
 
     @classmethod
     def from_xml_tree(cls, root: Element) -> Self:
-        # TODO
-        raise NotImplementedError()
+        type = root.attrib.get("type")
+        if type is not None and type not in (
+            "personal",
+            "corporate",
+            "conference",
+            "family",
+        ):
+            raise InvalidXMLError()
+
+        usage = root.attrib.get("usage")
+        if usage is not None and usage != "primary":
+            raise InvalidXMLError()
+
+        if root.find(ns.mods.etal) is not None:
+            content = NameEtal.from_xml_tree(root)
+        else:
+            content = NameNoEtal.from_xml_tree(root)
+
+        return cls(
+            content=content,
+            type=type,
+            display_label=root.attrib.get("displayLabel"),
+            alt_rep_group=root.attrib.get("altRepGroup"),
+            name_title_group=root.attrib.get("nameTitleGroup"),
+            usage=usage,
+            **parse_language_attributes(root),
+            **parse_authority_attributes(root),
+            **parse_simple_link(root),
+        )
 
 
 #   ___       _       _         _        __

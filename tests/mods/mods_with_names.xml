@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mods:mods xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-7.xsd" version="3.7">
+  <mods:titleInfo>
+    <mods:title>Het Volk</mods:title>
+  </mods:titleInfo>
+  <mods:name type="personal" authority="viaf" valueURI="http://viaf.org/viaf/1">
+    <mods:namePart type="family">Janssens</mods:namePart>
+    <mods:namePart type="given">Jan</mods:namePart>
+    <mods:displayForm>Jan Janssens</mods:displayForm>
+    <mods:affiliation>Het Volk NV</mods:affiliation>
+    <mods:role>
+      <mods:roleTerm type="text" authority="marcrelator">auteur</mods:roleTerm>
+      <mods:roleTerm type="code" authority="marcrelator">aut</mods:roleTerm>
+    </mods:role>
+    <mods:description>Hoofdredacteur</mods:description>
+  </mods:name>
+  <mods:name type="corporate" usage="primary">
+    <mods:namePart>Het Volk NV</mods:namePart>
+    <mods:role>
+      <mods:roleTerm type="text">uitgever</mods:roleTerm>
+    </mods:role>
+  </mods:name>
+  <mods:name>
+    <mods:namePart>Onbekend</mods:namePart>
+  </mods:name>
+</mods:mods>
