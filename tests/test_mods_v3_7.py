@@ -1,8 +1,16 @@
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 import pytest
 
-from eark_models.mods.v3_7 import Mods, Name, NameNoEtal, NamePart, Role
+from eark_models.mods.v3_7 import (
+    Mods,
+    Name,
+    NameNoEtal,
+    NamePart,
+    Note,
+    Role,
+)
 from eark_models.utils import parse_xml_tree
 
 from tests.utils import count_object_contents, count_xml_contents
@@ -51,3 +59,12 @@ def test_mods_name_completeness():
     root = parse_xml_tree(names_path)
     mods = Mods.from_xml(names_path)
     assert count_object_contents(mods) == count_xml_contents(root)
+
+
+def test_mods_xlink_attributes():
+    root = ET.fromstring(
+        '<note xmlns="http://www.loc.gov/mods/v3" xmlns:x="http://www.w3.org/1999/xlink"'
+        ' x:href="https://example.org/note" x:title="Noot">tekst</note>'
+    )
+    note = Note.from_xml_tree(root)
+    assert (note.xlink_href, note.xlink_title) == ("https://example.org/note", "Noot")
