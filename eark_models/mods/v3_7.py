@@ -208,7 +208,7 @@ class Date:
         if point is not None and point not in ("start", "end"):
             raise InvalidXMLError()
 
-        key_date = element.attrib.get("key_date")
+        key_date = element.attrib.get("keyDate")
         if key_date is not None and key_date != "yes":
             raise InvalidXMLError()
 

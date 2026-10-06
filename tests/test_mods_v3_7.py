@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from eark_models.mods.v3_7 import (
+    DateIssued,
     Mods,
     Name,
     NameNoEtal,
@@ -68,3 +69,10 @@ def test_mods_xlink_attributes():
     )
     note = Note.from_xml_tree(root)
     assert (note.xlink_href, note.xlink_title) == ("https://example.org/note", "Noot")
+
+
+def test_mods_date_key_date():
+    root = ET.fromstring(
+        '<dateIssued xmlns="http://www.loc.gov/mods/v3" encoding="edtf" keyDate="yes">1895</dateIssued>'
+    )
+    assert DateIssued.from_xml_tree(root).key_date == "yes"
