@@ -11,6 +11,7 @@ from eark_models.mods.v3_7 import (
     NamePart,
     Note,
     Role,
+    TitleInfo,
 )
 from eark_models.utils import parse_xml_tree
 
@@ -76,3 +77,17 @@ def test_mods_date_key_date():
         '<dateIssued xmlns="http://www.loc.gov/mods/v3" encoding="edtf" keyDate="yes">1895</dateIssued>'
     )
     assert DateIssued.from_xml_tree(root).key_date == "yes"
+
+
+def test_mods_title_info_attributes():
+    root = ET.fromstring(
+        '<titleInfo xmlns="http://www.loc.gov/mods/v3" otherType="volgnummer" altRepGroup="t1" ID="title-1"'
+        ' displayLabel="Titel"><title>Het Volk</title></titleInfo>'
+    )
+    title_info = TitleInfo.from_xml_tree(root)
+    assert (
+        title_info.other_type,
+        title_info.alt_rep_group,
+        title_info.id,
+        title_info.display_label,
+    ) == ("volgnummer", "t1", "title-1", "Titel")

@@ -1879,17 +1879,17 @@ class TitleInfo:
         return cls(
             properties=[cls._parse_title_info_property(el) for el in root],
             type=type,
-            other_type=root.attrib.get("other_type"),
+            other_type=root.attrib.get("otherType"),
             supplied=supplied,
-            alt_rep_group=root.attrib.get("alt_rep_group"),
+            alt_rep_group=root.attrib.get("altRepGroup"),
             **parse_alt_format_attributes(root),
             name_title_group=root.attrib.get("nameTitleGroup"),
             usage=usage,
-            id=root.attrib.get("id"),
+            id=root.attrib.get("ID"),
             **parse_authority_attributes(root),
             **parse_simple_link(root),
             **parse_language_attributes(root),
-            display_label=root.attrib.get("display_label"),
+            display_label=root.attrib.get("displayLabel"),
         )
 
     @classmethod
