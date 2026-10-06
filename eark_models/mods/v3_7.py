@@ -1425,7 +1425,7 @@ class Subject:
             **parse_authority_attributes(root),
             **parse_language_attributes(root),
             **parse_simple_link(root),
-            display_label=root.attrib.get("display_label"),
+            display_label=root.attrib.get("displayLabel"),
             alt_rep_group=root.attrib.get("altRepGroup"),
             usage=usage,
         )

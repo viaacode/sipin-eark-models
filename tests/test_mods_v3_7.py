@@ -11,6 +11,7 @@ from eark_models.mods.v3_7 import (
     NamePart,
     Note,
     Role,
+    Subject,
     TitleInfo,
 )
 from eark_models.utils import parse_xml_tree
@@ -91,3 +92,10 @@ def test_mods_title_info_attributes():
         title_info.id,
         title_info.display_label,
     ) == ("volgnummer", "t1", "title-1", "Titel")
+
+
+def test_mods_subject_display_label():
+    root = ET.fromstring(
+        '<subject xmlns="http://www.loc.gov/mods/v3" displayLabel="Onderwerp"><topic>Pers</topic></subject>'
+    )
+    assert Subject.from_xml_tree(root).display_label == "Onderwerp"
