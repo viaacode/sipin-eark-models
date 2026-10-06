@@ -4,17 +4,28 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from eark_models.mods.v3_7 import (
+    AccessCondition,
+    AlternativeName,
+    Area,
     DateIssued,
+    DigitalOrigin,
+    Location,
     Mods,
+    ModsCollection,
     Name,
+    NameEtal,
+    NameIdentifier,
     NameNoEtal,
     NamePart,
     Note,
+    Part,
+    PartExtent,
     Role,
     Subject,
+    HierarchicalGeographic,
     TitleInfo,
 )
-from eark_models.utils import parse_xml_tree
+from eark_models.utils import InvalidXMLError, parse_xml_tree
 
 from tests.utils import count_object_contents, count_xml_contents
 
@@ -99,3 +110,55 @@ def test_mods_subject_display_label():
         '<subject xmlns="http://www.loc.gov/mods/v3" displayLabel="Onderwerp"><topic>Pers</topic></subject>'
     )
     assert Subject.from_xml_tree(root).display_label == "Onderwerp"
+
+
+all_elements_path = Path("tests/mods/mods_all_elements.xml")
+
+
+def test_mods_collection_parsing():
+    collection = ModsCollection.from_xml(all_elements_path)
+    assert len(collection.mods) == 2
+
+    mods = collection.mods[0]
+    names = list(mods.names)
+    assert isinstance(names[0].content, NameNoEtal)
+    options = names[0].content.options
+    assert [type(o) for o in options] == [NamePart, NameIdentifier, AlternativeName]
+    assert isinstance(names[1].content, NameEtal)
+    assert names[1].content.etal.text == "et al."
+
+    subject = next(p for p in mods.properties if isinstance(p, Subject))
+    geographic = next(
+        p for p in subject.properties if isinstance(p, HierarchicalGeographic)
+    )
+    area = geographic.properties[-1]
+    assert isinstance(area, Area)
+    assert (area.text, area.area_type) == ("Haven", "haven")
+
+    location = next(p for p in mods.properties if isinstance(p, Location))
+    assert location.physical_locations[0].xlink_href == "https://example.org/isil"
+
+    access_conditions = [p for p in mods.properties if isinstance(p, AccessCondition)]
+    assert access_conditions[0].text == "CC BY 4.0"
+    assert access_conditions[1].text is None
+    assert [el.tag for el in access_conditions[1].content] == [
+        "{https://example.org/extension}restriction"
+    ]
+
+    part = next(p for p in mods.properties if isinstance(p, Part))
+    extent = next(p for p in part.properties if isinstance(p, PartExtent))
+    assert (part.order, extent.total) == (2, 4)
+
+
+def test_mods_collection_completeness():
+    root = parse_xml_tree(all_elements_path)
+    collection = ModsCollection.from_xml(all_elements_path)
+    assert count_object_contents(collection) == count_xml_contents(root)
+
+
+def test_mods_invalid_vocabulary_value():
+    root = ET.fromstring(
+        '<digitalOrigin xmlns="http://www.loc.gov/mods/v3">scanned</digitalOrigin>'
+    )
+    with pytest.raises(InvalidXMLError):
+        DigitalOrigin.from_xml_tree(root)

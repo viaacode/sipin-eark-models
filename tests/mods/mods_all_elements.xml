@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mods:modsCollection xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ext="https://example.org/extension" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-7.xsd">
+  <mods:mods version="3.7">
+    <mods:titleInfo type="alternative" otherType="volgnummer" altRepGroup="t1" ID="title-1" displayLabel="Titel">
+      <mods:nonSort xml:space="preserve">Het </mods:nonSort>
+      <mods:title>Volk</mods:title>
+      <mods:partNumber>1</mods:partNumber>
+    </mods:titleInfo>
+    <mods:name type="personal" ID="name-1">
+      <mods:namePart type="family">Janssens</mods:namePart>
+      <mods:nameIdentifier type="viaf" typeURI="http://viaf.org">12345</mods:nameIdentifier>
+      <mods:alternativeName altType="pseudonym" displayLabel="Schuilnaam">
+        <mods:namePart>Jan Zonder Vrees</mods:namePart>
+        <mods:nameIdentifier type="local">jzv</mods:nameIdentifier>
+      </mods:alternativeName>
+    </mods:name>
+    <mods:name type="corporate">
+      <mods:etal>et al.</mods:etal>
+      <mods:affiliation>Redactie</mods:affiliation>
+      <mods:role>
+        <mods:roleTerm type="text">auteur</mods:roleTerm>
+      </mods:role>
+      <mods:description>Medewerkers</mods:description>
+    </mods:name>
+    <mods:originInfo>
+      <mods:dateIssued encoding="edtf" keyDate="yes">1895-01-29</mods:dateIssued>
+      <mods:dateOther type="digitized" encoding="w3cdtf">2020-05-01</mods:dateOther>
+      <mods:edition supplied="yes">Avondeditie</mods:edition>
+      <mods:frequency authority="marcfrequency">Daily</mods:frequency>
+    </mods:originInfo>
+    <mods:physicalDescription>
+      <mods:reformattingQuality>preservation</mods:reformattingQuality>
+      <mods:internetMediaType>image/tiff</mods:internetMediaType>
+      <mods:digitalOrigin>digitized other analog</mods:digitalOrigin>
+    </mods:physicalDescription>
+    <mods:subject authority="lcsh" displayLabel="Onderwerp">
+      <mods:temporal encoding="edtf" point="start" authority="local">1895</mods:temporal>
+      <mods:titleInfo type="uniform" ID="subject-title-1">
+        <mods:title>Gazet van Antwerpen</mods:title>
+      </mods:titleInfo>
+      <mods:name type="family" ID="subject-name-1" authority="viaf">
+        <mods:namePart>De Coster</mods:namePart>
+        <mods:role>
+          <mods:roleTerm type="code" authority="marcrelator">aut</mods:roleTerm>
+        </mods:role>
+      </mods:name>
+      <mods:geographicCode authority="iso3166">BE</mods:geographicCode>
+      <mods:hierarchicalGeographic authority="tgn">
+        <mods:extraTerrestrialArea>Melkweg</mods:extraTerrestrialArea>
+        <mods:continent>Europa</mods:continent>
+        <mods:country level="1" period="1830-">België</mods:country>
+        <mods:province>Antwerpen</mods:province>
+        <mods:region regionType="gewest">Vlaanderen</mods:region>
+        <mods:state>Vlaams Gewest</mods:state>
+        <mods:territory>Kempen</mods:territory>
+        <mods:county>Arrondissement Antwerpen</mods:county>
+        <mods:city>Antwerpen</mods:city>
+        <mods:citySection citySectionType="district">Berchem</mods:citySection>
+        <mods:island>Doel</mods:island>
+        <mods:area areaType="haven">Haven</mods:area>
+      </mods:hierarchicalGeographic>
+      <mods:cartographics authority="local">
+        <mods:scale>1:10000</mods:scale>
+        <mods:projection>Mercator</mods:projection>
+        <mods:coordinates>51.2194 N, 4.4025 E</mods:coordinates>
+        <mods:cartographicExtension><ext:grid>A1</ext:grid></mods:cartographicExtension>
+      </mods:cartographics>
+      <mods:occupation authority="local">Journalist</mods:occupation>
+    </mods:subject>
+    <mods:classification authority="udc" edition="2" usage="primary" generator="manual">070</mods:classification>
+    <mods:location displayLabel="Bewaarplaats">
+      <mods:physicalLocation authority="isil" type="current" xlink:href="https://example.org/isil">BE-A0510</mods:physicalLocation>
+      <mods:shelfLocator>KR 1895</mods:shelfLocator>
+      <mods:url access="raw object" usage="primary" note="scan" dateLastAccessed="2026-10-06">https://example.org/scan</mods:url>
+      <mods:holdingSimple>
+        <mods:copyInformation>
+          <mods:form authority="marcform">print</mods:form>
+          <mods:subLocation>Depot</mods:subLocation>
+          <mods:shelfLocator>Rek 4</mods:shelfLocator>
+          <mods:electronicLocator>https://example.org/item</mods:electronicLocator>
+          <mods:note type="condition" ID="copy-note-1">Gescheurd</mods:note>
+          <mods:enumerationAndChronology unitType="1">jaargang 1</mods:enumerationAndChronology>
+          <mods:itemIdentifier type="barcode">0001</mods:itemIdentifier>
+        </mods:copyInformation>
+      </mods:holdingSimple>
+      <mods:holdingExternal><ext:holding>extern</ext:holding></mods:holdingExternal>
+    </mods:location>
+    <mods:accessCondition type="use and reproduction" displayLabel="Licentie">CC BY 4.0</mods:accessCondition>
+    <mods:accessCondition type="restriction on access"><ext:restriction>embargo</ext:restriction></mods:accessCondition>
+    <mods:part ID="part-1" type="issue" order="2" displayLabel="Nummer">
+      <mods:detail type="volume" level="1">
+        <mods:number>12</mods:number>
+        <mods:caption>jg.</mods:caption>
+        <mods:title>Jaargang</mods:title>
+      </mods:detail>
+      <mods:extent unit="pages">
+        <mods:start>1</mods:start>
+        <mods:end>4</mods:end>
+        <mods:total>4</mods:total>
+        <mods:list>p. 1-4</mods:list>
+      </mods:extent>
+      <mods:date encoding="iso8601">1895-01-29</mods:date>
+      <mods:text type="summary">Ochtendeditie</mods:text>
+    </mods:part>
+    <mods:extension displayLabel="Extra"><ext:anything>waarde</ext:anything></mods:extension>
+    <mods:tableOfContents type="contents" shareable="no" altRepGroup="toc">Voorpagina -- Binnenland</mods:tableOfContents>
+    <mods:targetAudience authority="marctarget" displayLabel="Publiek">general</mods:targetAudience>
+    <mods:recordInfo>
+      <mods:descriptionStandard authority="local">meemoo</mods:descriptionStandard>
+      <mods:recordOrigin>Gemaakt door de SIP-generator</mods:recordOrigin>
+      <mods:languageOfCataloging usage="primary">
+        <mods:languageTerm type="code" authority="iso639-2b">dut</mods:languageTerm>
+      </mods:languageOfCataloging>
+    </mods:recordInfo>
+  </mods:mods>
+  <mods:mods>
+    <mods:titleInfo>
+      <mods:title>Tweede record</mods:title>
+    </mods:titleInfo>
+  </mods:mods>
+</mods:modsCollection>
