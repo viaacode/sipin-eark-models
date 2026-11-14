@@ -2847,6 +2847,9 @@ class PartExtent:
         total = root.find(ns.mods.total)
         list_ = root.find(ns.mods.list)
 
+        if total is not None and total.text is None:
+            raise InvalidXMLError()
+
         return cls(
             start=ExtentStart.from_xml_tree(start) if start is not None else None,
             end=ExtentEnd.from_xml_tree(end) if end is not None else None,

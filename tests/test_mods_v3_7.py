@@ -162,3 +162,9 @@ def test_mods_invalid_vocabulary_value():
     )
     with pytest.raises(InvalidXMLError):
         DigitalOrigin.from_xml_tree(root)
+
+
+def test_mods_part_extent_empty_total():
+    root = ET.fromstring('<extent xmlns="http://www.loc.gov/mods/v3"><total/></extent>')
+    with pytest.raises(InvalidXMLError):
+        PartExtent.from_xml_tree(root)
