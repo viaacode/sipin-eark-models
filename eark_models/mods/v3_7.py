@@ -730,7 +730,11 @@ class Etal:
 
     @classmethod
     def from_xml_tree(cls, root: Element) -> Self:
-        return cls(**parse_string_plus_language(root))
+        # etal may be empty; its text is only a suggestion for display.
+        return cls(
+            text=root.text if root.text is not None else "",
+            **parse_language_attributes(root),
+        )
 
 
 # There are two ways to specify the name element

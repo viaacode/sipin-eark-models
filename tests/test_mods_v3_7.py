@@ -168,3 +168,14 @@ def test_mods_part_extent_empty_total():
     root = ET.fromstring('<extent xmlns="http://www.loc.gov/mods/v3"><total/></extent>')
     with pytest.raises(InvalidXMLError):
         PartExtent.from_xml_tree(root)
+
+
+def test_mods_name_empty_etal():
+    root = ET.fromstring(
+        '<name xmlns="http://www.loc.gov/mods/v3"><etal/>'
+        '<role><roleTerm type="code">aut</roleTerm></role></name>'
+    )
+    name = Name.from_xml_tree(root)
+    assert isinstance(name.content, NameEtal)
+    assert name.content.etal.text == ""
+    assert [type(o) for o in name.content.options] == [Role]
