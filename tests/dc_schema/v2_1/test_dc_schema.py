@@ -33,3 +33,20 @@ def test_dc_schema_sample_completeness():
     root = parse_xml_tree(path)
     dc_schema = DCPlusSchema.from_xml(path)
     assert count_object_contents(dc_schema) == count_xml_contents(root)
+
+
+def test_dc_schema_actor_parsing(tmp_path: Path):
+    sample = Path("tests/dc_schema/v2_1/samples/sample_01.xml").read_text()
+    actor = (
+        '<schema:actor schema:characterName="Poes">'
+        '<schema:name xml:lang="nl">Minoes</schema:name>'
+        "</schema:actor>"
+    )
+    path = tmp_path / "dc+schema.xml"
+    path.write_text(sample.replace("</metadata>", actor + "</metadata>"))
+
+    dc_schema = DCPlusSchema.from_xml(path)
+
+    assert [(a.character_name, a.name[0].value) for a in dc_schema.actors] == [
+        ("Poes", "Minoes")
+    ]
