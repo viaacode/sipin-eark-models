@@ -12,6 +12,8 @@ from xml.etree.ElementTree import Element
 
 from eark_models.utils import InvalidXMLError
 
+XLINK = "{http://www.w3.org/1999/xlink}"
+
 AnyURI = str
 
 
@@ -26,12 +28,11 @@ class SimpleLink(TypedDict):
 
 
 def parse_simple_link(root: Element) -> SimpleLink:
-    # TODO: the attributes below could be using a prefix different from `xlink`
-    type = root.attrib.get("xlink:type")
+    type = root.attrib.get(XLINK + "type")
     if type is not None and type != "simple":
         raise InvalidXMLError()
 
-    show = root.attrib.get("xlink:show")
+    show = root.attrib.get(XLINK + "show")
     if show is not None and show not in (
         "new",
         "replace",
@@ -41,7 +42,7 @@ def parse_simple_link(root: Element) -> SimpleLink:
     ):
         raise InvalidXMLError()
 
-    actuate = root.attrib.get("xlink:actuate")
+    actuate = root.attrib.get(XLINK + "actuate")
     if actuate is not None and actuate not in (
         "onLoad",
         "onRequest",
@@ -52,10 +53,10 @@ def parse_simple_link(root: Element) -> SimpleLink:
 
     return {
         "xlink_type": type,
-        "xlink_href": root.attrib.get("xlink:href"),
-        "xlink_role": root.attrib.get("xlink:role"),
-        "xlink_arcrole": root.attrib.get("xlink:arcrole"),
-        "xlink_title": root.attrib.get("xlink:title"),
+        "xlink_href": root.attrib.get(XLINK + "href"),
+        "xlink_role": root.attrib.get(XLINK + "role"),
+        "xlink_arcrole": root.attrib.get(XLINK + "arcrole"),
+        "xlink_title": root.attrib.get(XLINK + "title"),
         "xlink_show": show,
         "xlink_actuate": actuate,
     }

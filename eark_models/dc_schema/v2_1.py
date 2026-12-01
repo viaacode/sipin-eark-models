@@ -381,7 +381,7 @@ class DCPlusSchema(XMLParseable):
         contributors = element.findall(schema.contributor)
         contributors += element.findall(dcterms.contributor)
 
-        actors = element.findall(schema.creator)
+        actors = element.findall(schema.actor)
 
         is_part_of = [parse_is_part_of(el) for el in element.findall(schema.isPartOf)]
 
