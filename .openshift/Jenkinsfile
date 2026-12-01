@@ -9,7 +9,6 @@ pipeline {
     environment {
         OC_PROJECT = 'python-libraries'
         OC_URL = 'https://c113-e.private.eu-de.containers.cloud.ibm.com:30227'
-        JIRA_URL = 'meemoo.atlassian.net'
     }
 
     stages {
@@ -94,7 +93,6 @@ pipeline {
             }
         }
         always {
-            jiraSendBuildInfo site: "${JIRA_URL}"
             // Archive test results
             script {
                 if (fileExists('./tests/test_results.xml')) {
